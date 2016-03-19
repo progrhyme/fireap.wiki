@@ -1,6 +1,21 @@
-# About This Document
+# About this document
 
-This guide shows you how to install and configure **fireap** to run it, and what is needed beforehand.
+This guide shows you how to install and configure **fireap** to run it,
+and what is needed beforehand.
+
+Table of Contents:
+
+  * [Prerequisites](#prerequisites)
+    * [Software Requirements](#software-requirements)
+    * [Set up Consul Cluster](#set-up-consul-cluster)
+  * [Install](#install)
+  * [Configure](#configure)
+    * [Configure "fireap"](#configure-fireap)
+    * [Configure Consul Agent](#configure-consul-agent)
+      * [Watch Handler Command](#watch-handler-command)
+  * [Start "fireap"](#start-fireap)
+  * [References](#references)
+
 
 # Prerequisites
 
@@ -11,15 +26,18 @@ This guide shows you how to install and configure **fireap** to run it, and what
 
 ## Set up Consul Cluster
 
-Before you start with **fireap** you need a Consul cluster.  
-Please refer to documentation on [consul.io](https://www.consul.io/docs/) to set up Consul cluster in your environment.
+Before you start with **fireap**, you need a _Consul_ cluster.  
+Please refer to documentation on [consul.io](https://www.consul.io/docs/)
+to set up _Consul_ cluster in your environment.
 
 # Install
 
 NOTE:
 
-- Install ruby and gems environment for system user who will execute **fireap** tasks.
-- You need to install **fireap** and ruby environment on every machine where **fireap** tasks will be executed.
+- Install ruby and gems environment for system user who will execute
+**fireap** tasks.
+- You need to install **fireap** and ruby environment on every machine where
+**fireap** tasks will be executed.
 
 ```
 git clone https://github.com/key-amb/fireap.git
@@ -31,18 +49,19 @@ bin/fireap help
 
 If last command successfully shows the CLI usage, **fireap** is ready for you.
 
-Instead HEAD of master branch, you can download released archives from https://github.com/key-amb/fireap/releases .
-It is your choice.
+Instead HEAD of master branch, you can download released archives from
+https://github.com/key-amb/fireap/releases . It is your choice.
 
 # Configure
 
-## Configure fireap
+## Configure "fireap"
 
-To run `fireap` commands, you need a configuration file whose format is [TOML](https://github.com/toml-lang/toml).
+To run `fireap` commands, you need a configuration file whose format is
+[TOML](https://github.com/toml-lang/toml).
 
-A sample configuration looks below.
+The snippet below shows a sample configuration file:
 
-```
+```toml
 ## General Settings
 # url = "http://localhost:8500"
 # enable_debugging = "true" # For development Only
@@ -92,24 +111,49 @@ exec_commands = [
 
 [task.apps.bar]
 on_command_failure = "ignore"
+before_commands = []
 exec_commands = [
     "date '+%FT%T' > /tmp/bar.updated_at.txt",
     "rsync -az --delete --exclude='.git*' <%= @remote.address %>:<%= ENV['HOME'] %>/<%= @app %> <%= ENV['HOME'] %>/",
 ]
+after_commands = []
 ```
 
-And you can fine this sample in [config/sample.toml](/key-amb/fireap/blob/master/config/sample.toml) in this repository.
+Some of configurations are commented out in this snippet.
+You can enable it by uncommenting.
 
-Supplementary explanation:
+You find a sample in [config/sample.toml](/key-amb/fireap/blob/master/config/sample.toml) in this repository, which is similar to the one above.
 
-- In general section:
-  - You can change Consul agent's local HTTP API Endpoint by overwriting `uri` parameter.
-- In `task` section:
+Here are supplementary explanations:
+
+- In `General` section:
+  - You can change HTTP API address and port of _Consul agent_ by overwriting `uri` parameter, which is called by **fireap** command.
+- In `[task]` section:
   - You can configure common parameters through all tasks in this section.
-  - Every parameter in this section can be overwritten in subordinate sections. For example, if you want to change a parameter in task "foo", you can overwrite it in section `task.apps.foo`
+  - Every parameter in this section can be overwritten in subordinate sections.
+For example, if you want to change a parameter in task _"foo"_, you can overwrite
+it in section `[task.apps.foo]`
 - Commands combination:
-  - Command list executed are combination of `before_commands`, `exec_commands` and `after_commands`.
-Considering parameter overwriting above.
+  - Command list executed are combination of `before_commands`, `exec_commands`
+and `after_commands`. Keep in mind that parameter overwriting takes place which
+is explained above.
+  - So final evaluated command list for task _"foo"_ and _"bar"_ in the sample
+above are as follows:
+
+```toml
+# For [task.apps.foo]
+commands = [
+    "echo Task <%= @app %> Started.",
+    "scp -rp <%= @remote.address %>:<%= ENV['HOME'] %>/<%= @app %> <%= ENV['HOME'] %>/",
+    "echo Task <%= @app %> Ended.",
+]
+
+# For [task.apps.bar]
+commands = [
+    "date '+%FT%T' > /tmp/bar.updated_at.txt",
+    "rsync -az --delete --exclude='.git*' <%= @remote.address %>:<%= ENV['HOME'] %>/<%= @app %> <%= ENV['HOME'] %>/",
+]
+```
 
 ## Configure Consul Agent
 
@@ -145,6 +189,14 @@ There can be two situations:
 - When system user who runs `consul agent` is different from who runs `fireap` command.
   - The former user must be able to switch to the latter user on `fireap` execution by any command such as `sudo` or `setuidgid`.
   - Suppose the latter user's name is `reaper`, an example of HANDLER COMMAND using `sudo` goes like this: `sudo -u reaper -- fireap reap -c /path/to/config.toml`
+
+You can specify the configuration file path by shell environment varialbe
+`$FIREAP_CONFIG_PATH` as well as command line option `-c|--config <PATH>`.
+
+# Start "fireap"
+
+Comming soon.
+
 
 # References
 
