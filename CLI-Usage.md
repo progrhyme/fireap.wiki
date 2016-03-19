@@ -16,9 +16,10 @@ Table of Contents:
 
 Global options:
 
-- `-c|--config=/path/to/config.toml` ... to specify path of configuration
-file. When you set `$FIREAP_CONFIG_PATH` environment variable, you can ommit
-this option.
+- `-c|--config=/path/to/config.toml`
+  - Option to specify path of configuration file.
+  - When you set `$FIREAP_CONFIG_PATH` environment variable, you can omit this
+option.
 
 # Subcommands
 
