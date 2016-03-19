@@ -26,10 +26,17 @@ option.
 ## `fireap fire`
 
 ```
-fireap fire -a <APP> [OPTIONS]
+fireap fire -a <APP> [-v <VERSION>] [OPTIONS]
 ```
 
 This fires a **fireap** task propagation.
+
+If you omit `-v|--version=<VERSION>` option, **fireap** start with version "1"
+if it is the first execution.
+When you have already executed the task, **fireap** increments the version
+which is taken in the last execution.  
+For example, when the version last executed is "v1.0.0", next version will be
+"v1.0.1" without `-v|--version` option.
 
 Read [Getting Started](Getting-Started) for more information.
 
