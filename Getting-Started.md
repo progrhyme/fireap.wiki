@@ -181,9 +181,9 @@ This can be any executable on your machine.
 
 There can be two situations:
 
-- When system user who runs `consul agent` is the same to who runs `fireap`.
+- CASE1) When system user who runs `consul agent` is the same to who runs `fireap`.
   - In this case, HANDLER COMMAND comes simple. Ex) `fireap reap -c /path/to/config.toml`
-- When system user who runs `consul agent` is different from who runs `fireap` command.
+- CASE2) When system user who runs `consul agent` is different from who runs `fireap` command.
   - The former user must be able to switch to the latter user on `fireap` execution by any command such as `sudo` or `setuidgid`.
   - Suppose the latter user's name is `reaper`, an example of HANDLER COMMAND using `sudo` goes like this: `sudo -u reaper -- fireap reap -c /path/to/config.toml`
 
