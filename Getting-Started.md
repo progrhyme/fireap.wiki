@@ -208,11 +208,14 @@ to "pull" them from _leader_.
 1. Execute `fireap fire` command on _leader_ host. It goes like below:
 
 ```sh
-fireap fire -a <APP> -c /path/to/config.toml
+fireap fire -a <APP> -v <VERSION> -c /path/to/config.toml
 ```
 
 `<APP>` is the task name in your **fireap** configuration file; `foo`
 or `bar` can be specified in the sample configuration of this document.
+
+`<VERSION>` is a ascii word to indicate _version_ of the task such as
+"v1.0" or "ver-2.0.0-beta1".
 
 See [CLI Usage](CLI-Usage) for more information about this command.
 
