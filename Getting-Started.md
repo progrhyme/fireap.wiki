@@ -190,6 +190,14 @@ There can be two situations:
 You can specify the configuration file path by shell environment varialbe
 `$FIREAP_CONFIG_PATH` as well as command line option `-c|--config <PATH>`.
 
+If you want to check what will happen preliminarily, you can add `--dry-run`
+option to `fireap reap` command.
+
+After tasks are fired, you can find the task execution sequence in the log
+file on _follower_ nodes.
+
+See [CLI Usage](CLI-Usage) for more information of `fireap reap` command.
+
 # Run "fireap" Task
 
 Execute following steps on _leader_ node to run **fireap** task in the
@@ -205,6 +213,8 @@ fireap fire -a <APP> -c /path/to/config.toml
 
 `<APP>` is the task name in your **fireap** configuration file; `foo`
 or `bar` can be specified in the sample configuration of this document.
+
+See [CLI Usage](CLI-Usage) for more information about this command.
 
 # References
 
