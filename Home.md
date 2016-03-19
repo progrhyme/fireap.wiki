@@ -7,3 +7,10 @@ of using **fireap** for you.
 # Contents
 
 - [Getting Started](Getting-Started)
+- [CLI Usage](CLI-Usage)
+
+# References
+
+- https://www.consul.io/
+- https://rubygems.org/gems/diplomat
+  - Ruby library gem for _Consul_ used in **fireap**.

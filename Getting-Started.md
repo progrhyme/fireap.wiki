@@ -1,5 +1,3 @@
-# About this document
-
 This guide shows you how to install and configure **fireap** to run it,
 and what is needed beforehand.
 
@@ -13,9 +11,8 @@ Table of Contents:
     * [Configure "fireap"](#configure-fireap)
     * [Configure Consul Agent](#configure-consul-agent)
       * [Watch Handler Command](#watch-handler-command)
-  * [Start "fireap"](#start-fireap)
+  * [Run "fireap" Task](#run-fireap-task)
   * [References](#references)
-
 
 # Prerequisites
 
@@ -193,10 +190,21 @@ There can be two situations:
 You can specify the configuration file path by shell environment varialbe
 `$FIREAP_CONFIG_PATH` as well as command line option `-c|--config <PATH>`.
 
-# Start "fireap"
+# Run "fireap" Task
 
-Comming soon.
+Execute following steps on _leader_ node to run **fireap** task in the
+cluster:
 
+1. Update materials on _leader_ host which are needed for _followers_
+to "pull" them from _leader_.
+1. Execute `fireap fire` command on _leader_ host. It goes like below:
+
+```sh
+fireap fire -a <APP> -c /path/to/config.toml
+```
+
+`<APP>` is the task name in your **fireap** configuration file; `foo`
+or `bar` can be specified in the sample configuration of this document.
 
 # References
 
