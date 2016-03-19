@@ -56,7 +56,7 @@ This receives contents of _Consul Event_ from STDIN, then executes configured
 task.  
 It is supposed to be used as _watch handler_ of _consul agent_.
 
-But if you want to check how this works preliminarily, you can do it by
+However, if you want to check how this works preliminarily, you can do it by
 command like followings:
 
 ```
@@ -66,6 +66,8 @@ curl http://localhost:8500/v1/event/list | fireap reap [--dry-run] [OPTIONS]
 With `--dry-run` option, this does not execute commands set in the task but
 prints them.
 
+Read [Getting Started](Getting-Started) for detailed instruction to use this
+as _Consul Watch Handler_.
 
 ## `fireap monitor`
 
