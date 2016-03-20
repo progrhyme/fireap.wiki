@@ -37,6 +37,8 @@ By this command, you can also check if the configuration is valid or not.
 
 ```
 fireap fire -a <APP> [-v <VERSION>] [OPTIONS]
+# To limit target node to execute the task
+fireap fire -a <APP> --node-name|-n=<NODE_NAME> [-v <VERSION>] [OPTIONS]
 ```
 
 This fires a **fireap** task propagation.
