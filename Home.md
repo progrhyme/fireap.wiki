@@ -8,6 +8,7 @@ of using **fireap** for you.
 
 - [Getting Started](Getting-Started)
 - [CLI Usage](CLI-Usage)
+- [Specification](Specification)
 
 # References
 
