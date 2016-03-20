@@ -200,18 +200,18 @@ If you want to check what will happen preliminarily, you can add `--dry-run`
 option to `fireap reap` command.
 
 After tasks are fired, you can find the task execution sequence in the log
-file on _follower_ nodes.
+file on _subscriber_ nodes.
 
 See [CLI Usage](CLI-Usage) for more information of `fireap reap` command.
 
 # Run "fireap" Task
 
-Execute following steps on _leader_ node to run **fireap** task in the
+Execute following steps on _publisher_ node to run **fireap** task in the
 cluster:
 
-1. Update materials on _leader_ host which are needed for _followers_
-to "pull" them from _leader_.
-1. Execute `fireap fire` command on _leader_ host. It goes like below:
+1. Update materials on _publisher_ host which are needed for _subscribers_
+to "pull" them from _publisher_.
+1. Execute `fireap fire` command on _publisher_ host. It goes like below:
 
 ```sh
 fireap fire -a <APP> -v <VERSION> -c /path/to/config.toml
