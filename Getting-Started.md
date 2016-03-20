@@ -125,12 +125,14 @@ after_commands = []
 Some of configurations are commented out in this snippet.
 You can enable it by uncommenting.
 
-You find a sample in [config/sample.toml](/key-amb/fireap/blob/master/config/sample.toml) in this repository, which is similar to the one above.
+You find a sample in [config/sample.toml](/key-amb/fireap/blob/master/config/sample.toml)
+in this repository, which is similar to the one above.
 
 Here are supplementary explanations:
 
 - In `General` section:
-  - You can change HTTP API address and port of _Consul agent_ by overwriting `uri` parameter, which is called by **fireap** command.
+  - You can change HTTP API address and port of _Consul agent_ by overwriting
+`uri` parameter, which is called by **fireap** command.
 - In `[task]` section:
   - You can configure common parameters through all tasks in this section.
   - Every parameter in this section can be overwritten in subordinate sections.
@@ -140,22 +142,36 @@ it in section `[task.apps.foo]`
   - Command list executed are combination of `before_commands`, `exec_commands`
 and `after_commands`. Keep in mind that parameter overwriting takes place which
 is explained above.
-  - So final evaluated command list for task _"foo"_ and _"bar"_ in the sample
-above are as follows:
 
-```toml
-# For [task.apps.foo]
-commands = [
-    "echo Task <%= @app %> Started.",
-    "scp -rp <%= @remote.address %>:<%= ENV['HOME'] %>/<%= @app %> <%= ENV['HOME'] %>/",
-    "echo Task <%= @app %> Ended.",
-]
+You can check your configuration by running `fireap task` command.  
+For the sample configuration above, it goes as follows:
 
-# For [task.apps.bar]
-commands = [
-    "date '+%FT%T' > /tmp/bar.updated_at.txt",
-    "rsync -az --delete --exclude='.git*' <%= @remote.address %>:<%= ENV['HOME'] %>/<%= @app %> <%= ENV['HOME'] %>/",
-]
+```
+% fireap task -c config/sample.toml
+== Configured Tasks ==
+[Summary]
++-----+--------+---------+-----------+---------+------+---------------+
+| App | MaxSem | Timeout | OnCmdFail | Service | Tag  | WaitAfterFire |
++-----+--------+---------+-----------+---------+------+---------------+
+| foo | 5      | 120 sec | ABORT     | ^foo$   | ^v1$ | 15 sec        |
+| bar | 5      | 120 sec | IGNORE    |         |      | 15 sec        |
++-----+--------+---------+-----------+---------+------+---------------+
+[App "foo" - Commands]
++---+-----------------------------------------------------------------------------------+
+| # | Command                                                                           |
++---+-----------------------------------------------------------------------------------+
+| 1 | echo Task <%= @app %> Started.                                                    |
+| 2 | scp -rp <%= @remote.address %>:<%= ENV['HOME'] %>/<%= @app %> <%= ENV['HOME'] %>/ |
+| 3 | echo Task <%= @app %> Ended.                                                      |
++---+-----------------------------------------------------------------------------------+
+[App "bar" - Commands]
++---+--------------------------------------------------------------------------------------------+
+| # | Command                                                                                    |
++---+--------------------------------------------------------------------------------------------+
+| 1 | date '+%FT%T' > /tmp/bar.updated_at.txt                                                    |
+| 2 | rsync -az --delete --exclude='.git*' <%= @remote.address %>:<%= ENV['HOME'] %>/<%= @app %> |
+|   |  <%= ENV['HOME'] %>/                                                                       |
++---+--------------------------------------------------------------------------------------------+
 ```
 
 ## Configure Consul Agent

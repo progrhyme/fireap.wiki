@@ -7,6 +7,7 @@ Table of Contents:
 
   * [General Information](#general-information)
   * [Subcommands](#subcommands)
+    * [fireap task](#fireap-task)
     * [fireap fire](#fireap-fire)
     * [fireap clear](#fireap-clear)
     * [fireap reap](#fireap-reap)
@@ -22,6 +23,15 @@ Global options:
 option.
 
 # Subcommands
+
+## `fireap task`
+
+```
+fireap task [-w <WIDTH>] [OPTIONS]
+```
+
+This shows the task settings under `[task]` sections in the configuration file.  
+By this command, you can also check if the configuration is valid or not.
 
 ## `fireap fire`
 
