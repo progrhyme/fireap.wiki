@@ -1,3 +1,10 @@
+### NOTICE
+
+Documentation has moved to GitHub page http://key-amb.github.io/fireap-doc/ .  
+This wiki is still available for a while, but won't be maintained in the future.
+
+----
+
 Welcome to the **fireap** documentation wiki!
 
 If you are new to **fireap**, please take a look at README.md in the repository.  
